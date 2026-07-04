@@ -1,0 +1,130 @@
+{
+  "user_story": "As a user, I can reset my password via a link emailed to me.",
+  "test_cases": [
+    {
+      "title": "Reset Password via Email - Valid Email with Correct Reset Link",
+      "type": "positive",
+      "steps": [
+        "1. The user navigates to the login page and clicks on the 'Forgot Password' button.",
+        "2. The system prompts the user for their email address, which is entered correctly.",
+        "3. A valid email is sent by the system to the provided email address with a reset link.",
+        "4. The user receives the email with the correct reset link in the subject and body.",
+        "5. The user clicks on the reset link to access the password reset page."
+      ],
+      "expected": [
+        "The user should be redirected to a password reset page after clicking on the reset link.",
+        "The page should contain fields for the new password, confirm password, and an optional field for any additional security questions or hints.",
+        "When the user submits a valid new password (matching the confirm password), the system should update the user's account with the new password."
+      ]
+    },
+    {
+      "title": "Test Case: Invalid Email Address Format during Password Reset",
+      "type": "negative",
+      "steps": [],
+      "expected": [
+        "The system should display an error message indicating that the email address is not valid or in an incorrect format.",
+        "The user should not receive a password reset link via email."
+      ]
+    },
+    {
+      "title": "Test Case: Password Reset with Unconfirmed Email Address",
+      "type": "negative",
+      "steps": [],
+      "expected": [
+        "An error message is displayed indicating that the email address is not confirmed.",
+        "The user is not redirected to the password reset page.",
+        "No email link is sent to the user's registered email address."
+      ]
+    },
+    {
+      "title": "Test Case: Password Reset with Full Email Storage",
+      "type": "negative",
+      "steps": [],
+      "expected": []
+    },
+    {
+      "title": "Test Case: Expired Password Reset Link",
+      "type": "negative",
+      "steps": [
+        "Step 1: Log in as a registered user and navigate to the password reset feature",
+        "Step 2: Click on the expired password reset link sent previously (ensure it's expired)",
+        "Step 3: The system should prevent the user from resetting their password using an expired link",
+        "Step 4: Verify that an error message is displayed indicating that the link has expired",
+        "Step 5: Manually verify in the database or backend system that no new password reset entry was created for this user"
+      ],
+      "expected": [
+        "The system prevents the user from resetting their password using an expired link.",
+        "An error message should be displayed to the user indicating that the link has expired.",
+        "No new password reset entry is created in the database or backend system for this user."
+      ]
+    },
+    {
+      "title": "Test Case: Password Reset Link Manipulation",
+      "type": "negative",
+      "steps": [],
+      "expected": []
+    },
+    {
+      "title": "Password Reset Link Email Not Sent",
+      "type": "negative",
+      "steps": [
+        "Step 1: System Administrator Access",
+        "Step 2: User Information Retrieval",
+        "Step 3: Password Reset Request"
+      ],
+      "expected": [
+        "System administrator successfully resets user's password but no email should be sent to the user for password reset link.",
+        "User should not receive a password reset email even after system administrator has reset their password."
+      ]
+    },
+    {
+      "title": "Test Case: Password Reset via Email Link with Locked Account",
+      "type": "negative",
+      "steps": [],
+      "expected": [
+        "The user should not receive the email link to reset their password."
+      ]
+    },
+    {
+      "title": "Test Case: Email Client Blocks/ Filters Password Reset Emails as Spam",
+      "type": "negative",
+      "steps": [],
+      "expected": []
+    },
+    {
+      "title": "Reset Password Link Email Bypass",
+      "type": "negative",
+      "steps": [
+        "1. The user is logged in or has an account with the system, but not on the current session.",
+        "2. The user tries to reset their password by requesting a new one via email link, submitting a valid email address for this action (different from their actual registered email).",
+        "3. Verify that the user's registered email receives a password reset link and an email notification with instructions.",
+        "4. The user clicks on the received link in their registered email to go through the password reset process.",
+        "5. After completing the password reset process, verify that the user's account still reflects their original email address (i.e., the email used for the initial registration).",
+        "6. Attempt to login using the new, presumably incorrect email provided during the request link.",
+        "7. Verify that the system does not allow access and prompts the correct registered email associated with the account for a valid username and password."
+      ],
+      "expected": [
+        "The user's original registered email is still linked to their account after attempting to use a different email address for the password reset process.",
+        "Login fails using the new, incorrect email provided during the password reset request link",
+        "The system correctly identifies and asks for the correct (original) email associated with the account."
+      ]
+    }
+  ],
+  "critic_issues": [
+    {
+      "issue": "Missing scenario: What happens when a user enters an invalid email address in Step 2?"
+    },
+    {
+      "issue": "Missing scenario: What if the system administrator has already reset the user's password, but no email is sent to the user for the password reset link."
+    },
+    {
+      "issue": "Incomplete case: 'Password Reset Link Email Not Sent' - the expected results are incomplete. What should happen when a system administrator resets a user's password?"
+    },
+    {
+      "issue": "Missing scenario: What happens when an email client blocks or filters password reset emails as spam?"
+    },
+    {
+      "issue": "Weak case: 'Password Reset with Full Email Storage' - there are no steps provided for this test case, and the expected results are empty."
+    }
+  ]
+}
