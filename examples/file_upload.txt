@@ -1,0 +1,8 @@
+As a user, I can upload a profile photo so that my account displays my current image.
+
+Acceptance criteria:
+- Users can upload PNG or JPG files.
+- Files larger than 5 MB are rejected.
+- Unsupported file types are rejected.
+- The uploaded image is shown after a successful upload.
+- Replacing a photo updates the profile without deleting the account.

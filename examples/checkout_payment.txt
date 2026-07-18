@@ -1,0 +1,8 @@
+As a shopper, I can pay for items in my cart using a credit card so that I can complete my order.
+
+Acceptance criteria:
+- The checkout page shows the order total before payment.
+- Users can enter card details and billing information.
+- Successful payments create an order confirmation.
+- Failed payments show a clear error without creating an order.
+- Duplicate submissions should not create duplicate charges.
