@@ -1,0 +1,8 @@
+As a user with multi-factor authentication enabled, I must enter a one-time code after my password so that my account is protected.
+
+Acceptance criteria:
+- Valid username and password prompts for an MFA code.
+- Valid MFA code completes login.
+- Invalid or expired MFA codes are rejected.
+- Users can request a new MFA code.
+- Repeated failed MFA attempts are rate limited.
